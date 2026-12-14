@@ -6,9 +6,10 @@ on:
       branch:
         description: 'Branch to build'
         required: true
-        default: 'master'
+        default: 'main'
         type: choice
         options:
+        - main
         - master
         - patch146
         
