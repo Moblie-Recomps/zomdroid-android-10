@@ -5,8 +5,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
-import android.os.Environment;
-import android.provider.Settings;
+
 import android.text.Editable;
 import android.text.InputType;
 import android.text.TextWatcher;
@@ -424,7 +423,7 @@ public class SteamDownloadFragment extends Fragment implements SteamDownloadStat
 
     // ---- All-files access (writes into the public Downloads/zomdroid folder) ----
     private boolean ensureAllFilesAccess() {
-        if (Environment.isExternalStorageManager()) return true;
+        if (com.zomdroid.C.hasAllFilesAccess(requireContext())) return true;
         new AlertDialog.Builder(requireActivity())
                 .setTitle(R.string.steam_dl_storage_title)
                 .setMessage(R.string.steam_dl_storage_message)
@@ -435,12 +434,7 @@ public class SteamDownloadFragment extends Fragment implements SteamDownloadStat
     }
 
     private void requestAllFilesAccess() {
-        try {
-            startActivity(new Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION,
-                    Uri.parse("package:" + requireContext().getPackageName())));
-        } catch (Exception e) {
-            startActivity(new Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION));
-        }
+        com.zomdroid.C.requestAllFilesAccess(requireActivity());
     }
 
     // ---- SteamDownloadState.View (always on main thread) ----
@@ -494,7 +488,7 @@ public class SteamDownloadFragment extends Fragment implements SteamDownloadStat
         boolean show = isGameDownloadScreen()
                 && sectionGame != null && sectionGame.getVisibility() == View.VISIBLE
                 && !SteamDownloadState.get().isDownloading()
-                && Environment.isExternalStorageManager()
+                && com.zomdroid.C.hasAllFilesAccess(requireContext())
                 && !SteamGameDownloader.listDownloadedGames().isEmpty();
         btnCreateInstance.setVisibility(show ? View.VISIBLE : View.GONE);
     }

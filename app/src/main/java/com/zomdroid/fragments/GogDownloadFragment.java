@@ -2,13 +2,9 @@ package com.zomdroid.fragments;
 
 import android.annotation.SuppressLint;
 import android.app.AlertDialog;
-import android.content.Intent;
-import android.net.Uri;
 import android.os.Bundle;
-import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
-import android.provider.Settings;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -470,7 +466,7 @@ public class GogDownloadFragment extends Fragment implements GogDownloadQueue.Li
 
     // ---- All-files access: the same dialog the Steam screen shows, for the same folder ----
     private boolean ensureAllFilesAccess() {
-        if (Environment.isExternalStorageManager()) return true;
+        if (com.zomdroid.C.hasAllFilesAccess(requireContext())) return true;
         new AlertDialog.Builder(requireActivity())
                 .setTitle(R.string.steam_dl_storage_title)
                 .setMessage(R.string.steam_dl_storage_message)
@@ -481,12 +477,7 @@ public class GogDownloadFragment extends Fragment implements GogDownloadQueue.Li
     }
 
     private void requestAllFilesAccess() {
-        try {
-            startActivity(new Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION,
-                    Uri.parse("package:" + requireContext().getPackageName())));
-        } catch (Exception e) {
-            startActivity(new Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION));
-        }
+        com.zomdroid.C.requestAllFilesAccess(requireActivity());
     }
 
     /** Run {@code r} on the UI thread, or drop it if the screen is gone by the time it gets there. */

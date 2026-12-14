@@ -56,7 +56,7 @@ android {
 
     defaultConfig {
         applicationId = "com.zomdroid"
-        minSdk = 30
+        minSdk = 29
         targetSdk = 35
         versionCode = 155
         versionName = "1.5.5"

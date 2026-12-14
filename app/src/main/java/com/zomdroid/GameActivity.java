@@ -313,7 +313,9 @@ public class GameActivity extends AppCompatActivity implements GamepadManager.Ga
                 if (!isGameStarted) {
                     // The ADPF session in zomdroid_perf.c targets one display refresh.
                     android.view.Display display = getDisplay();
-                    float refreshHz = display != null ? display.getRefreshRate() : 60f;
+                    float refreshHz = display != null
+                            && android.os.Build.VERSION.SDK_INT >= 30
+                            ? display.getRefreshRate() : 60f;
                     try {
                         android.system.Os.setenv("ZOMDROID_REFRESH_HZ", String.valueOf(Math.round(refreshHz)), true);
                     } catch (ErrnoException e) {

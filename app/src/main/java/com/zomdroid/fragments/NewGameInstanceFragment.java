@@ -249,7 +249,7 @@ public class NewGameInstanceFragment extends Fragment {
     // starts here with "+" does not have to ZIP a 5 GB folder; the ZIP picker stays one tap away.
     // Without a finished download (or All-files access to see one) it is the ZIP picker as before.
     private void browseGameFiles() {
-        List<File> downloads = android.os.Environment.isExternalStorageManager()
+        List<File> downloads = com.zomdroid.C.hasAllFilesAccess(requireContext())
                 ? SteamGameDownloader.listDownloadedGames() : new ArrayList<>();
         if (downloads.isEmpty()) {
             actionOpenDocumentLauncher.launch(ZIP_MIME);

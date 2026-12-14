@@ -64,6 +64,34 @@ public class C {
         public static final String DEFAULT_CONTROLS = "default_controls.json";
     }
 
+    /** All-files access to shared storage: All-files permission on Android 11+, WRITE_EXTERNAL_STORAGE on Android 10. */
+    public static boolean hasAllFilesAccess(android.content.Context ctx) {
+        if (android.os.Build.VERSION.SDK_INT >= 30) {
+            return android.os.Environment.isExternalStorageManager();
+        }
+        // Android 10: WRITE_EXTERNAL_STORAGE is the all-files equivalent for the public Downloads folder.
+        return androidx.core.content.ContextCompat.checkSelfPermission(
+                ctx, android.Manifest.permission.WRITE_EXTERNAL_STORAGE)
+                == android.content.pm.PackageManager.PERMISSION_GRANTED;
+    }
+
+    /** Open all-files access settings (Android 11+) or request WRITE_EXTERNAL_STORAGE (Android 10). */
+    public static void requestAllFilesAccess(android.app.Activity activity) {
+        if (android.os.Build.VERSION.SDK_INT >= 30) {
+            try {
+                activity.startActivity(new android.content.Intent(
+                        android.provider.Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION,
+                        android.net.Uri.parse("package:" + activity.getPackageName())));
+            } catch (Exception ignored) {
+                activity.startActivity(new android.content.Intent(
+                        android.provider.Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION));
+            }
+        } else {
+            androidx.core.app.ActivityCompat.requestPermissions(activity,
+                    new String[]{android.Manifest.permission.WRITE_EXTERNAL_STORAGE}, 1001);
+        }
+    }
+
     public static class shprefs {
         public static final String NAME = "com.zomdroid.PREFS";
 

@@ -657,7 +657,7 @@ public class ModsFragment extends Fragment {
             Toast.makeText(requireContext(), R.string.mods_export_busy, Toast.LENGTH_SHORT).show();
             return;
         }
-        if (!android.os.Environment.isExternalStorageManager()) {
+        if (!com.zomdroid.C.hasAllFilesAccess(requireContext())) {
             new MaterialAlertDialogBuilder(requireContext())
                     .setTitle(R.string.steam_dl_storage_title)
                     .setMessage(R.string.mods_export_storage_message)
